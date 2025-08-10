@@ -1,0 +1,23 @@
+function calculate() {
+    let maths = parseInt(document.getElementById('maths').value) || 0;
+    let science = parseInt(document.getElementById('science').value) || 0;
+    let english = parseInt(document.getElementById('english').value) || 0;
+
+    let total = maths + science + english;
+    let percentage = (total / 300) * 100;
+    let grade = '';
+
+    if (percentage >= 80) {
+        grade = 'A';
+    } else if (percentage >= 60) {
+        grade = 'B';
+    } else if (percentage >= 40) {
+        grade = 'C';
+    } else {
+        grade = 'Fail';
+    }
+
+    document.getElementById('total').innerText = `Total Marks: ${total}`;
+    document.getElementById('percentage').innerText = `Percentage: ${percentage.toFixed(2)}%`;
+    document.getElementById('grade').innerText = `Grade: ${grade}`;
+}
